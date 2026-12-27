@@ -33,6 +33,64 @@ This repository is the source of truth for the project **«История, ко�
 - Do not fill gaps with inventions presented as facts. Ask when a missing detail materially affects the answer.
 - Preserve important rejected alternatives or decision rationale when the user asks or when they are needed to avoid reopening an old decision.
 
+## Repository structure and information architecture
+
+Organize the world like a modular system: broad domains contain focused subfolders, and each file describes one subject or a small, coherent group of facts. This is similar to organizing software into modules; it is an organizational analogy, not a requirement to force the lore into technical abstractions.
+
+Planned high-level structure:
+
+```text
+history-that-should-not-have-been/
+├── README.md
+├── world/
+│   ├── creation/                 # Origin and creation of the world
+│   │   ├── overview.md
+│   │   ├── titans/
+│   │   │   ├── README.md         # Titan roster and links
+│   │   │   ├── titan-01.md       # One file per Titan when useful
+│   │   │   └── ...
+│   │   ├── gods/
+│   │   └── darkness/
+│   ├── cosmology/                # Souls, afterlife, planes, cosmic laws
+│   ├── magic/                    # Sources, rules, limits, practices
+│   ├── races/                    # Species and peoples
+│   ├── geography/                # Continents, regions, settlements
+│   └── history/                  # Eras, events, historical records
+├── characters/
+│   ├── protagonist/
+│   ├── lianna/
+│   ├── moon-queen/
+│   └── other-characters/
+├── factions/                     # Kingdoms, orders, armies, organizations
+├── relationships/                # Important bonds and relationship dynamics
+├── timeline/                     # Shared chronological reference
+├── story/                        # Plot structure, arcs, episodes
+├── scenes/                       # Scene drafts; not automatically canon
+├── ideas/                        # Proposals, hypotheses, unresolved questions
+└── decisions/                    # Important approved decisions and rationale
+```
+
+This is a planned map, not a claim that all folders or files already exist. Create folders and documents progressively, when there is enough approved or useful material to justify them. The structure can be adjusted with the user's approval.
+
+### Modular documentation rules
+
+- A top-level folder represents a major domain; a subfolder represents a meaningful subject within it.
+- Keep files focused. Avoid one enormous document containing unrelated lore.
+- Use an index file such as `README.md` inside a folder when it helps navigate a collection of related files.
+- For entities such as Titans, gods, characters, or factions, keep a shared index and create a separate file for each important entity when its information becomes substantial.
+- An entity file should capture stable facts, role, abilities or attributes, relationships, history, and links to related topics, as applicable. Do not invent missing fields or details just to fill a template.
+- Put shared rules in the domain where they belong. Link to them from other files instead of copying the same explanation into many places.
+- Keep chronology and cross-domain relationships linkable; do not make the folder tree the only way to understand connections.
+- Use descriptive, stable English file and folder names. The prose and lore may remain in Russian.
+- Add links between related files so the assistant can follow dependencies and retrieve context efficiently.
+
+### Status of information
+
+- Approved world facts belong under the relevant domain folder.
+- Unapproved ideas and alternative explanations belong in `ideas/`, not in canon files.
+- Scene drafts belong in `scenes/` unless the user explicitly approves particular details as canon.
+- Important decisions can be recorded in `decisions/` with the date, decision, and reason, especially when they resolve a contradiction or change an established concept.
+
 ## Repository changes
 
 - Read the relevant existing files before proposing or making edits.
@@ -48,6 +106,7 @@ This repository is the source of truth for the project **«История, ко�
 - Treat repository files as the durable source of truth; chat history is supporting context, not a substitute for the current canon.
 - If repository information and conversation context disagree, flag the discrepancy. Do not choose silently.
 - When context is missing, say so plainly and ask for the smallest useful clarification.
+- When answering a question about a specific domain, read its index and the relevant subject files rather than relying on a broad recollection of the project.
 
 ## Creative work
 
